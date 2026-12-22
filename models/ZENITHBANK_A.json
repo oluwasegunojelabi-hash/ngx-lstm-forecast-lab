@@ -1,0 +1,1 @@
+{"symbol": "ZENITHBANK", "model": "A", "features": ["Open", "High", "Low", "Close", "LogVol"], "window": 20, "hp": {"N": 20, "layers": 1, "units": 32, "dropout": 0.1, "lr": 0.003, "batch": 64}, "scaler_min": [0.0, 9.44, 8.83, 9.0, 13.815511557963774], "scaler_range": [34.2, 24.760000000000005, 23.72, 24.509999999999998, 6.59180989818444], "close_index": 3}

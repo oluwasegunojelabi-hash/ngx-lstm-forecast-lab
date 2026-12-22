@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGX LSTM Forecast Lab</title><link rel="stylesheet" href="static/style.css"></head>
+<body>
+<div class="top"><h1>NGX LSTM Forecast Lab</h1>
+<p>Next-day closing-price forecasts for selected Nigerian Exchange stocks: LSTM with and without technical indicators, compared with ARIMA and persistence baselines</p></div>
+<div class="bar"></div>
+<div class="wrap">
+ <div class="msg" id="disc"></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="datebar" id="datebar">
+  <div class="dcontrols">
+   <label for="asof">As-of date</label>
+   <input type="date" id="asof">
+   <button type="button" id="btn-prev" title="Previous trading day">&lsaquo; Prev</button>
+   <button type="button" id="btn-next" title="Next trading day">Next &rsaquo;</button>
+   <button type="button" id="btn-latest" title="Jump to latest date">Latest</button>
+   <span class="dstatus" id="dstatus"></span>
+  </div>
+  <div class="dinfo" id="dinfo"></div>
+ </div>
+ <div class="cards" id="cards"></div>
+ <div class="panel"><h2 id="ctitle">Test-period forecasts</h2>
+  <div class="sub">Actual closing price against each approach over the held-out test period (LSTM lines are the mean forecast of six training runs). Click any date on the chart to load that as-of date above.</div>
+  <div class="toggles" id="toggles"></div><div class="chartbox"><canvas id="chart"></canvas></div></div>
+ <div class="panel"><h2>Accuracy on the test period</h2>
+  <div class="sub">Highlighted cells mark the best value in each column. Directional accuracy (DA) is calculated on days when the price changed.</div>
+  <table id="metrics"></table><p class="note" id="effect"></p></div>
+ <p class="note" id="foot"></p>
+</div>
+<script src="static/vendor/chart.min.js"></script><script src="static/app.js"></script>
+</body></html>

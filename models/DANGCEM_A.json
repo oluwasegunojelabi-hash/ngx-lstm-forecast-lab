@@ -1,0 +1,1 @@
+{"symbol": "DANGCEM", "model": "A", "features": ["Open", "High", "Low", "Close", "LogVol"], "window": 20, "hp": {"N": 20, "layers": 1, "units": 32, "dropout": 0.1, "lr": 0.003, "batch": 64}, "scaler_min": [86.36, 86.36, 86.36, 86.36, 6.53813982376767], "scaler_range": [196.64, 203.64, 191.64, 191.64, 13.587452637217671], "close_index": 3}

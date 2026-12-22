@@ -1,0 +1,1 @@
+{"symbol": "GTCO", "model": "A", "features": ["Open", "High", "Low", "Close", "LogVol"], "window": 20, "hp": {"N": 20, "layers": 1, "units": 32, "dropout": 0.1, "lr": 0.003, "batch": 128}, "scaler_min": [13.05, 13.49, 13.16, 13.37, 13.529867738156044], "scaler_range": [41.94, 43.51, 39.84, 41.34, 6.239353579900486], "close_index": 3}

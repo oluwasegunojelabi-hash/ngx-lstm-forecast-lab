@@ -1,0 +1,1 @@
+{"symbol": "MTNN", "model": "A", "features": ["Open", "High", "Low", "Close", "LogVol"], "window": 20, "hp": {"N": 20, "layers": 2, "units": 64, "dropout": 0.1, "lr": 0.003, "batch": 64}, "scaler_min": [90.0, 92.0, 0.0, 90.0, 10.103608096692797], "scaler_range": [194.89999999999998, 193.0, 284.9, 194.89999999999998, 8.914424535867317], "close_index": 3}

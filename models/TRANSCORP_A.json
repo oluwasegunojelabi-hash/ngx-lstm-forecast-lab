@@ -1,0 +1,1 @@
+{"symbol": "TRANSCORP", "model": "A", "features": ["Open", "High", "Low", "Close", "LogVol"], "window": 30, "hp": {"N": 30, "layers": 1, "units": 64, "dropout": 0.1, "lr": 0.003, "batch": 128}, "scaler_min": [1.92, 1.92, 1.88, 1.92, 10.236417809461043], "scaler_range": [25.08, 26.4, 23.8, 24.08, 10.451220850878487], "close_index": 3}

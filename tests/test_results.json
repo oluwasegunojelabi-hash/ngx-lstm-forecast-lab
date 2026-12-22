@@ -1,0 +1,78 @@
+{
+ "total": 10,
+ "failed": 0,
+ "details": [
+  {
+   "test": "test_01_health",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_02_stock_list",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_03_performance_schema",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_04_forecast_values",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_05_unknown_symbol",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_06_symbol_case_insensitive",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_07_unknown_route",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_08_front_end_served",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_09_reproduces_experiment_forecast",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "test": "test_10_indicator_features_complete",
+   "passed": true,
+   "note": ""
+  }
+ ],
+ "latency_ms": {
+  "health": {
+   "mean": 3.8,
+   "max": 3.8,
+   "calls": 1
+  },
+  "stocks": {
+   "mean": 0.5,
+   "max": 0.5,
+   "calls": 1
+  },
+  "performance": {
+   "mean": 1.1,
+   "max": 1.5,
+   "calls": 5
+  },
+  "forecast": {
+   "mean": 6125.2,
+   "max": 24562.8,
+   "calls": 5
+  }
+ }
+}
