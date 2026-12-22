@@ -3,7 +3,7 @@
 The feature engineering below is identical to the one used in the experiments (Chapter 3), so that a model
 exported from the experiment produces the same forecast in the application as it did in the experiment.
 """
-import os, json
+import os, json, threading
 import numpy as np
 import pandas as pd
 
@@ -13,6 +13,7 @@ MODEL_DIR = os.path.join(BASE, 'models')
 WARMUP = 34                      # observations dropped so that every indicator is fully defined
 
 _models = {}
+_lock = threading.Lock()
 
 
 def load_series(symbol, as_of=None):
@@ -122,21 +123,23 @@ def _load(key):
     if key not in _models:
         os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '3')
         import tensorflow as tf
-        spec = json.load(open(os.path.join(MODEL_DIR, f'{key}.json')))
+        with open(os.path.join(MODEL_DIR, f'{key}.json')) as f:
+            spec = json.load(f)
         _models[key] = (tf.keras.models.load_model(os.path.join(MODEL_DIR, f'{key}.keras')), spec)
     return _models[key]
 
 
 def predict_next_close(symbol, model, as_of=None):
     """Forecast the closing price of the next trading day with Model 'A' or 'B'."""
-    net, spec = _load(f'{symbol}_{model}')
     feats = add_features(load_series(symbol, as_of=as_of))
-    x = feats[spec['features']].values.astype('float64')
-    lo, rng = np.array(spec['scaler_min']), np.array(spec['scaler_range'])
-    window = ((x - lo) / rng)[-spec['window']:][None, :, :].astype('float32')
-    pred = float(net.predict(window, verbose=0)[0, 0])
-    k = spec['close_index']
-    return pred * rng[k] + lo[k]
+    with _lock:
+        net, spec = _load(f'{symbol}_{model}')
+        x = feats[spec['features']].values.astype('float64')
+        lo, rng = np.array(spec['scaler_min']), np.array(spec['scaler_range'])
+        window = ((x - lo) / rng)[-spec['window']:][None, :, :].astype('float32')
+        pred = float(net.predict(window, verbose=0)[0, 0])
+        k = spec['close_index']
+        return pred * rng[k] + lo[k]
 
 
 def next_trading_day(last_date):
