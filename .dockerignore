@@ -1,0 +1,15 @@
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+*.log
+docs/
+demo/
+tests/
+README.md
+render.yaml
+Procfile
+runtime.txt
+.python-version
