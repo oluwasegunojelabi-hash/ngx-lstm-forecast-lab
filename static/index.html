@@ -1,32 +1,84 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NGX LSTM Forecast Lab</title><link rel="stylesheet" href="static/style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGX LSTM Forecast Lab</title>
+<meta name="description" content="Next-day closing-price forecasts for selected Nigerian Exchange equities. LSTM models with and without technical indicators, benchmarked against ARIMA and persistence baselines.">
+<link rel="stylesheet" href="static/style.css">
+</head>
 <body>
-<div class="top"><h1>NGX LSTM Forecast Lab</h1>
-<p>Next-day closing-price forecasts for selected Nigerian Exchange stocks: LSTM with and without technical indicators, compared with ARIMA and persistence baselines</p></div>
-<div class="bar"></div>
-<div class="wrap">
- <div class="msg" id="disc"></div>
- <div class="tabs" id="tabs"></div>
- <div class="datebar" id="datebar">
-  <div class="dcontrols">
-   <label for="asof">As-of date</label>
-   <input type="date" id="asof">
-   <button type="button" id="btn-prev" title="Previous trading day">&lsaquo; Prev</button>
-   <button type="button" id="btn-next" title="Next trading day">Next &rsaquo;</button>
-   <button type="button" id="btn-latest" title="Jump to latest date">Latest</button>
-   <span class="dstatus" id="dstatus"></span>
+
+<header class="masthead">
+  <div class="mast-brand">
+    <span class="mark">NGX</span>
+    <span class="wordmark">LSTM Forecast Lab</span>
   </div>
-  <div class="dinfo" id="dinfo"></div>
- </div>
- <div class="cards" id="cards"></div>
- <div class="panel"><h2 id="ctitle">Test-period forecasts</h2>
-  <div class="sub">Actual closing price against each approach over the held-out test period (LSTM lines are the mean forecast of six training runs). Click any date on the chart to load that as-of date above.</div>
-  <div class="toggles" id="toggles"></div><div class="chartbox"><canvas id="chart"></canvas></div></div>
- <div class="panel"><h2>Accuracy on the test period</h2>
-  <div class="sub">Highlighted cells mark the best value in each column. Directional accuracy (DA) is calculated on days when the price changed.</div>
-  <table id="metrics"></table><p class="note" id="effect"></p></div>
- <p class="note" id="foot"></p>
-</div>
-<script src="static/vendor/chart.min.js"></script><script src="static/app.js"></script>
-</body></html>
+  <p class="tagline">Next-day closing-price forecasts for selected Nigerian Exchange equities</p>
+  <span class="mast-badge" title="Educational research prototype — not investment advice">MSc research prototype</span>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main class="shell">
+
+  <aside class="rail" aria-label="Equities">
+    <div class="rail-head">Equities</div>
+    <ul class="stocklist" id="stocklist"></ul>
+    <p class="rail-foot" id="rail-foot"></p>
+  </aside>
+
+  <div class="content">
+
+    <section class="block" aria-labelledby="fc-title">
+      <div class="block-head">
+        <div>
+          <h2 class="block-title" id="fc-title">Next trading day</h2>
+          <p class="block-sub" id="fc-sub">&nbsp;</p>
+        </div>
+        <div class="datectl">
+          <button type="button" class="step" id="btn-prev" aria-label="Previous trading day">&lsaquo;</button>
+          <input type="date" id="asof" aria-label="As-of date">
+          <button type="button" class="step" id="btn-next" aria-label="Next trading day">&rsaquo;</button>
+          <button type="button" class="latest" id="btn-latest">Latest</button>
+          <span class="period" id="period"></span>
+        </div>
+      </div>
+      <div class="readouts" id="readouts"></div>
+      <p class="caption" id="fc-note"></p>
+    </section>
+
+    <section class="block" aria-labelledby="chart-title">
+      <div class="block-head">
+        <div>
+          <h2 class="block-title" id="chart-title">Test-period forecasts</h2>
+          <p class="block-sub">Actual close against each approach over the held-out test period. Select a point to set the as-of date.</p>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+    </section>
+
+    <section class="block" aria-labelledby="acc-title">
+      <div class="block-head">
+        <div>
+          <h2 class="block-title" id="acc-title">Accuracy &middot; held-out test</h2>
+          <p class="block-sub">Lower is better for error metrics. Persistence (yesterday&rsquo;s close carried forward) is the benchmark to beat.</p>
+        </div>
+      </div>
+      <div class="tablewrap"><table class="metrics" id="metrics"></table></div>
+      <p class="caption" id="effect"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <span id="foot-cite"></span>
+  <span class="foot-disc" id="foot-disc"></span>
+</footer>
+
+<script src="static/vendor/chart.min.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

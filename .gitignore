@@ -7,3 +7,10 @@ __pycache__/
 *.log
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Raw price series is NOT redistributed (data licence). The derived results.json is kept
+# so the site can render charts and accuracy tables; raw CSVs stay local only.
+data/*.csv
+data/export_check.json
+# Notebook run outputs (figures, models, logs) are generated on Colab/Drive.
+experiments/

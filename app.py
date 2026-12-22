@@ -18,6 +18,13 @@ def stock_or_404(symbol):
     return s
 
 
+def has_raw_data(symbol):
+    """The raw price series is not redistributed in the public repo (data licence).
+    When it is absent the site still serves stored results; only live forecasting
+    is turned off."""
+    return os.path.exists(os.path.join(BASE, 'data', f'{symbol}.csv'))
+
+
 @app.route('/')
 def index():
     return send_from_directory(app.static_folder, 'index.html')
@@ -32,7 +39,10 @@ def health():
 def stocks():
     out = []
     for v in RESULTS['stocks'].values():
-        min_date, max_date = pipe.get_date_bounds(v['symbol'])
+        if has_raw_data(v['symbol']):
+            min_date, max_date = pipe.get_date_bounds(v['symbol'])
+        else:
+            min_date, max_date = v['first'], v['last']   # stored bounds when the series is absent
         out.append(dict(symbol=v['symbol'], name=v['name'], sector=v['sector'], first=v['first'], last=max_date,
                         min_date=min_date, rows=v['rows'], last_close=v['last_close']))
     return jsonify(out)
@@ -51,6 +61,10 @@ def forecast(symbol):
     s = stock_or_404(symbol)
     if s is None:
         return jsonify(error=f'Unknown stock symbol: {symbol}'), 404
+    if not has_raw_data(s['symbol']):
+        return jsonify(error='Live forecasting is turned off in this public deployment because the source '
+                             'dataset is not redistributed. The test-period chart and accuracy table are '
+                             'computed from stored results. Run locally with the dataset for live forecasts.'), 503
     t0 = time.time()
     req_date = request.args.get('date') or None
     try:
