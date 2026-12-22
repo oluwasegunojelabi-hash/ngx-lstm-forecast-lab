@@ -17,7 +17,9 @@ The first request after start-up takes about 20-25 s (TensorFlow loads); later r
 `demo/ngx_forecast_lab_demo.html` is a standalone copy with the data embedded; it opens by double-click, needs no server and
 does not run the models.
 
-Live static demo: https://amber-june-7.tiiny.site
+## Live links
+* **Full app (Flask + live TensorFlow & full historical date range):** https://ngx-lstm-forecast-lab-production.up.railway.app
+* **Static demo (embedded test-period data, no server required):** https://amber-june-7.tiiny.site
 
 ## API
 | Endpoint | Returns |
